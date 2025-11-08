@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>CONM Programs</title>
+</head>
+
+<body>
+    <header>
+        <h1>CONM Programs & Outputs</h1>
+    </header>
+
+    <div class="container">
+        <!---Table of contents--->
+        <nav>
+            <h2>Table of contents</h2>
+            <ul>
+                <li><a href="#prog1">1. Decimal to Binary conversion</a></li>
+                <li><a href="#prog2">2. Binary to Decimal conversion</a></li>
+                <li><a href="#prog3">3. Fractional Decimal to Fractional Binary Conversion</a></li>
+                <li><a href="#prog4">4. Fractional Binary to Fractional Decimal Conversion</a></li>
+                <li><a href="#prog5">5. Ones complement</a></li>
+                <li><a href="#prog6">6. Two's complement</a></li>
+                <li><a href="#prog7">7. Floating point addition</a></li>
+                <li><a href="#prog8">8. Floating point subtraction</a></li>
+                <li><a href="#prog9">9. Floating point multiplication</a></li>
+                <li><a href="#prog10">10. Floating point division</a></li>
+                <li><a href="#prog11">11. Bisection method</a></li>
+                <li><a href="#prog12">12. Regula- Falsi/ False position method</a></li>
+                <li><a href="#prog13">13. Newton Raphson method</a></li>
+                <li><a href="#prog14">14. Bierge Vieta method</a></li>
+                <li><a href="#prog15">15. Gauss Elimination</a></li>
+                <li><a href="#prog16">16. Gauss Jordan</a></li>
+                <li><a href="#prog17">17. Gauss Siedel</a></li>
+                <li><a href="#prog18">18. Newton's Forward Interpolation</a></li>
+                <li><a href="#prog19">19. Newton's Backward Interpolation</a></li>
+                <li><a href="#prog20">20. Newton's Divided Difference Interpolation</a></li>
+                <li><a href="#prog21">21. Lagrange's Interpolation</a></li>
+                <li><a href="#prog22">22. Trapezoidal Rule</a></li>
+                <li><a href="#prog23">23. Simpson's 1/3 Rule</a></li>
+                <li><a href="#prog24">24.Simpson's 3/8 Rule</a></li>
+                <li><a href="#prog25">25. Euler's Method</a></li>
+                <li><a href="#prog26">26. Modified Euler's Method</a></li>
+                <li><a href="#prog27">27. Runge- Kutta(2nd order)</a></li>
+                <li><a href="#prog28">28. Runge- Kutta(4th order)</a></li>
+                <li><a href="#prog29">29. Inverse Interpolation</a></li>
+            </ul>
+        </nav>
+        <!---Main content--->
+        <main>
+            <!---Program 1--->
+            <h2 id="prog1">1. WAP to convert decimal number to binary.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+int main() {
+	int n, r = 0, plv = 1;
+	long int b = 0;
+	printf("***WAP to convert decimal number to binary***\n");
+	printf("Enter any decimal number\n");
+	scanf("%d", &n);
+	
+	while(n!=0) {
+		r = n%2;
+		n = n/2;
+		b = b+(r*plv);
+		plv = plv*10;
+		
+	}
+	printf("Binary number is:%d", b);
+	return 0;
+}
+    </pre>
+
+            <h3>Output:</h3>
+            <pre class="output">
+        ***WAP to convert decimal number to binary***
+        Enter any decimal number
+        15
+        Binary Number is: 1111
+        ---------------------------
+        Process exited after 4.371 seconds with return value 0
+        Press any key to continue . . .
+    </pre>
+
+            <!-- Program 2-->
+            <h2 id="prog2">2. WAP  to convert binary number to decimal.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include&lt;stdio.h&gt;
+        #include&lt;conio.h&gt;
+int main() {
+	int binary, decimal=0, power=1, num;
+	printf("***WAP to convert binary number to decimal***\n");
+	printf("Enter a binary number:\n");
+	scanf("%d", &binary);
+	while(binary!=0) {
+		num = binary%10;
+		decimal = decimal+(num*power);
+		binary = binary/10;
+		power = power*2;
+	}
+	printf("Decimal number is: %d", decimal);
+	return 0;
+}
+     </pre>
+            <h3>Output:</h3>
+            <pre class="output">
+        ***WAP to convert binary number to decimal***
+        Enter a binary number:
+        1010
+        Decimal number is: 10
+        --------------------------------
+        Process exited after 10.8 seconds with return value 0
+        Press any key to continue . . .
+    </pre>
+
+            <!-- Program 3-->
+            <h2 id="prog3">3. WAP to convert fractional decimal to fractional binary.</h2>
+            <h3>Source code:</h3>
+            <pre>
+       #include&lt;stdio.h&gt;
+       #include&lt;conio.h&gt;
+int main() {
+	float dec;
+	int a, b, c, sum=0, place=1, n=0;
+	printf("***WAP to convert fractional decimal to fractional binary***\n");
+	printf("Enter a decimal fraction number:\n");
+	scanf("%f", &dec);
+	a = (int)dec;
+	dec = dec-a;
+	while(a!=0) {
+		b = a%2;
+		sum = sum+(b*place);
+		place = place*10;
+		a = a/2;
+	}
+	printf("%d", sum);
+	printf(".");
+	while(n &lt; 5) {
+		dec = dec*2;
+		c = (int)dec;
+		printf("%d", c);
+		dec = dec-c;
+		n++;
+	}
+	return 0;
+}
+     </pre>
+            <h3>output</h3>
+            <pre>
+        ***WAP to convert fractional decimal to fractional binary***
+        Enter a decimal fraction number:
+        15.5
+        1111.10000
+        --------------------------------
+        Process exited after 5.903 seconds with return value 0
+        Press any key to continue . . .
+    </pre>
+
+            <!-- Program 4-->
+            <h2 id="prog4">4. WAP to convert binary fractional to decimal fractional.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    char bin[50];
+    int i, len, pointPos;
+    double decimal = 0.0;
+    printf("***WAP to convert fractional binary to fractional decimal***\n");
+    printf("Enter a binary fraction ");
+    scanf("%s", bin);
+
+    len = strlen(bin);
+
+    for (i = 0; i &lt; len; i++) {
+        if (bin[i] == '.') {
+            pointPos = i;
+            break;
+        }
+    }
+
+    int power = pointPos - 1;
+    for (i = 0; i &lt; pointPos; i++, power--) {
+        if (bin[i] == '1')
+            decimal += pow(2, power);
+    }
+
+    power = -1;
+    for (i = pointPos + 1; i &lt; len; i++, power--) {
+        if (bin[i] == '1')
+            decimal += pow(2, power);
+    }
+
+    printf("Decimal value: %lf\n", decimal);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to convert fractional binary to fractional decimal***
+        Enter a binary fraction: 1010.1010
+        Decimal value: 10.625000
+
+        --------------------------------
+        Process exited after 7.418 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 5-->
+            <h2 id="prog5">5. WAP to show Ones complement .</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include&lt;stdio.h&gt;
+#include&lt;conio.h&gt;
+int main() {
+	char binary[100];
+	printf("***WAP to show Ones complement of a number:***\n");
+	printf("Enter a binary number:\n");
+	scanf("%s", binary);
+	
+	printf("1's complement:\n");
+	for(int i=0; binary[i]!='\0'; i++) {
+		if(binary[i] == '0') {
+			printf("1");
+		} else {
+			printf("0");
+		}
+	}
+	
+	return 0;
+}
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to show Ones complement of a number:***
+        Enter a binary number:
+        1010
+        1's complement:
+        0101
+        --------------------------------
+        Process exited after 5.233 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 6-->
+            <h2 id="prog6">6. WAP to show 2’s complement of a number.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+
+int main() {
+    int num, twosComp;
+    printf("***WAP to show 2's complement of a number:\n");
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    
+    twosComp = ~num + 1;
+
+    printf("Original number: %d\n", num);
+    printf("Two's Complement: %d\n", twosComp);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to show 2's complement of a number:
+        Enter a number: 1010
+        Original number: 1010
+        Two's Complement: -1010
+
+        --------------------------------
+        Process exited after 4.118 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 7-->
+            <h2 id="prog7">7. WAP to perform addition operations on floating point numbers.</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include&lt;stdio.h&gt;
+int main() {
+	float num1, num2, sum;
+	printf("Enter first number:\n");
+	scanf("%f", &num1);
+	printf("Enter second number:\n");
+	scanf("%f", &num2);
+	//Addition
+	sum = num1+num2;
+	printf("Sum of %.4f and %.4f is %.4f\n", num1, num2, sum);
+	return 0;
+}       
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        Enter first number:
+        12.45
+        Enter second number:
+        76.34
+        Sum of 12.4500 and 76.3400 is 88.7900
+
+        --------------------------------
+        Process exited after 9.874 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 8-->
+            <h2 id="prog8">8. WAP to perform subtraction on floating point numbers.</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include&lt;stdio.h&gt;
+int main() {
+	float num1, num2, sub;
+	printf("Enter first number:\n");
+	scanf("%f", &num1);
+	printf("Enter second number:\n");
+	scanf("%f", &num2);
+	//Subtraction
+	sub = num1-num2;
+	printf("Subraction of %.4f and %.4f is %.4f\n", num1, num2, sub);
+	return 0;
+}
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        Enter first number:
+        43.56
+        Enter second number:
+        12.39
+        Subraction of 43.5600 and 12.3900 is 31.1700
+
+        --------------------------------
+        Process exited after 9.528 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 9-->
+            <h2 id="prog9">9. WAP to perform multiplication on floating point numbers.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include&lt;stdio.h&gt;
+int main() {
+	float num1, num2, mul;
+	printf("Enter first number:\n");
+	scanf("%f", &num1);
+	printf("Enter second number:\n");
+	scanf("%f", &num2);
+	//Multiply
+	mul = num1*num2;
+	printf("Multiplication of %.4f and %.4f is %.4f\n", num1, num2, mul);
+	return 0;
+}
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        Enter first number:
+        23.465
+        Enter second number:
+        876.23
+        Multiplication of 23.4650 and 876.2300 is 20560.7363
+
+        --------------------------------
+        Process exited after 6.655 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 10-->
+            <h2 id="prog10">10. WAP to perform division on floating point numbers.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include&lt;stdio.h&gt;
+int main() {
+	float num1, num2, div;
+	printf("Enter first number:\n");
+	scanf("%f", &num1);
+	printf("Enter second number:\n");
+	scanf("%f", &num2);
+	//Division
+	div = num1/num2;
+	printf("Division of %.4f and %.4f is %.4f\n", num1, num2, div);
+	return 0;
+}
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        Enter first number:
+        234.36
+        Enter second number:
+        786.34
+        Division of 234.3600 and 786.3400 is 0.2980
+
+        --------------------------------
+        Process exited after 7.825 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 11-->
+            <h2 id="prog11">11. WAP to find roots of an equation using Bisection Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include&lt;stdio.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;math.h&gt;
+#define f(x)  x*x*x-x-2
+int main() {
+	float x0, x1, x2, y0, y1, y2;
+    float e = 0.01;
+    printf("***WAP to find roots of an equation using Bisection Method***\n");
+	printf("Enter the initial root of equation:\n");
+	scanf("%f%f", &x0, &x1 );
+	y0 = f(x0);
+	y1 = f(x1);
+	if(y0*y1 &gt; 0) {
+		printf("Initial roots are unsuitable:\n");
+	}
+	else {
+		while(fabs(x1-x0)/x1 &gt; e) {
+			x2 = (x0 + x1) / 2;
+			y2 = f(x2);
+		if(y0*y2 &gt; 0) {
+			x0=x2;
+		}
+			else{
+				x1=x2;
+			}
+			
+		}
+		printf("The root of given equation is %4.4f", x2);
+		}
+		return 0;
+	}
+</pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to find roots of an equation using Bisection Method***
+        Enter the initial root of equation:
+        1
+        2
+        The root of given equation is 1.5234
+        --------------------------------
+        Process exited after 3.498 seconds with return value 0
+        Press any key to continue . . .
+     </pre>
+
+            <!-- Program 12-->
+            <h2 id="prog12">12. WAP to find roots of an equation using Regula Falsi / False position Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include&lt;stdio.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;math.h&gt;
+#define f(x)  (x*x*x + 2*x - 5)
+int main() {
+	float x0, x1, x2, y0, y1, y2;
+    float e = 0.01;
+    printf("***WAP to find roots of an equation using Regula Falsi Method***\n");
+	printf("Enter the initial root of equation:\n");
+	scanf("%f%f", &x0, &x1 );
+	y0 = f(x0);
+	y1 = f(x1);
+	if(y0*y1 &gt; 0) {
+		printf("Initial roots are unsuitable:\n");
+	} else {
+			do {
+				x2 = (x0*y1 - x1*y0) / (y1 - y0);
+				y2 = f(x2);
+				if(y0*y2 &gt; 0) {
+			x1 = x2;
+			y1 = y2;
+		}
+			else{
+				x0 = x2;
+				y0 = y2;
+			}
+			
+		}  while(fabs(y2) &gt; e);
+
+		printf("The root of given equation is %4.4f", x2);
+		}
+		return 0;
+	}
+	
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to find roots of an equation using Regula Falsi Method***
+Enter the initial root of equation:
+1
+2
+The root of given equation is 1.3270
+--------------------------------
+Process exited after 4.976 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 13-->
+            <h2 id="prog13">13. WAP to find roots of an equation using Newton Raphson Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include&lt;stdio.h&gt;
+#include&lt;math.h&gt;
+
+//Function and its deravative
+#define f(x) (x*x*x - x - 2)
+#define df(x) (3*x*x - 1)
+int main() {
+	float x0, x1;
+	float e = 0.01;
+	int maxItr = 100, itr = 0;
+	printf("***WAP to find roots of an equation using Newton Raphson Method***:\n");
+	printf("Enter initial value:\n");
+	scanf("%f", &x0);
+	
+	do {
+		x1 = x0 - (f(x0) / df(x0));
+		itr++;
+		
+		if(fabs(f(x1)) &lt; e)
+		break;
+		
+		x0 = x1;
+	} while(itr &lt; maxItr);
+	
+	printf("\nThe root of the equation is: %.4f\n", x1);
+	printf("Total iterations : %d\n", itr);
+	return 0;
+}
+
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to find roots of an equation using Newton Raphson Method***:
+Enter initial value:
+1.5
+
+The root of the equation is: 1.5217
+Total iterations : 1
+
+--------------------------------
+Process exited after 4.16 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 14-->
+            <h2 id="prog14">14. WAP to find roots of an equation using  Bierge Vieta Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+         #include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#define MAX 10
+
+int main() {
+    int n = 3, i, itr = 0, maxItr = 100;  
+    float a[MAX], b[MAX], c[MAX];  
+    float x0, x1, e;
+
+    printf("***WAP to find roots of an equation using Bisection Method***\n");
+    printf("Equation: f(x) = x^3 - 2x - 5\n");
+    a[0] = 1;   
+    a[1] = 0;  
+    a[2] = -2;  
+    a[3] = -5;  
+    x0 = 2.0;
+    e  = 0.01;
+
+    do {
+        b[0] = a[0];
+        for(i = 1; i &lt;= n; i++) {
+            b[i] = a[i] + x0 * b[i-1];
+        }
+
+        c[0] = b[0];
+        for(i = 1; i &lt; n; i++) {
+            c[i] = b[i] + x0 * c[i-1];
+        }
+
+        if(c[n-1] == 0) {
+            printf("Division by zero error.\n");
+            return 0;
+        }
+
+        x1 = x0 - (b[n] / c[n-1]);
+        itr++;
+
+        if(fabs(x1 - x0) &lt; e) {
+            break;
+        }
+
+        x0 = x1;
+    } while(itr &lt; maxItr);
+
+    printf("\nThe root is: %.4f\n", x1);
+    printf("Total Iterations: %d\n", itr);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to find roots of an equation using Bierge Vieta Method***
+*** Birge Vieta Method ***
+Enter the degree of polynomial: 3
+Enter coefficients a0 to an (highest degree first):
+1
+0
+-2
+-5
+Enter initial guess: 2.0
+Enter tolerance: 0.01
+
+The root is: 2.0946
+Total Iterations: 2
+
+--------------------------------
+Process exited after 27.25 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 15-->
+            <h2 id="prog15">15. WAP to solve system of linear equations using Gauss Elimination Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#define MAX 10
+//Solving part
+void convertToUpperTriangular(float a[MAX][MAX+1], int n) {
+    int i, j, k;
+    float ratio;
+    for (i = 0; i &lt; n; i++) {
+        for (j = i + 1; j &lt; n; j++) {
+            ratio = a[j][i] / a[i][i];
+            for (k = 0; k &lt; n + 1; k++) {
+                a[j][k] = a[j][k] - ratio * a[i][k];
+            }
+        }
+    }
+}
+//Back substitution
+void ApplyBackSubstitution(float a[MAX][MAX+1], float value[MAX], int n) {
+    int i, j;
+    float sum;
+
+    value[n - 1] = a[n - 1][n] / a[n - 1][n - 1];
+
+    for (i = n - 2; i >= 0; i--) {
+        sum = 0;
+        for (j = i + 1; j &lt; n; j++) {
+            sum += a[i][j] * value[j];
+        }
+        value[i] = (a[i][n] - sum) / a[i][i];
+    }
+}
+//Print Result
+void print(float value[MAX], int n) {
+    int i;
+    printf("\nValues of Unknowns are:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("Value[%d] = %.3f\n", i, value[i]);
+    }
+}
+
+int main() {
+    int n, i, j;
+    float a[MAX][MAX+1], value[MAX];
+    printf("***WAP to solve system of linear equations using Gauss Elimination Method***\n");
+    printf("Enter number of unknowns: ");
+    scanf("%d", &n);
+
+    printf("Enter the augmented matrix (coefficients + constants):\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n + 1; j++) {
+        	printf("Element[%d][%d]: ",i , j);
+            scanf("%f", &a[i][j]);
+        }
+    }
+    //Function declaration
+    convertToUpperTriangular(a, n);
+    ApplyBackSubstitution(a, value, n);
+    print(value, n);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to solve system of linear equations using Gauss Elimination Method***
+Enter number of unknowns: 3
+Enter the augmented matrix (coefficients + constants):
+Element[0][0]: 2
+Element[0][1]: 1
+Element[0][2]: -1
+Element[0][3]: 8
+Element[1][0]: -3
+Element[1][1]: -1
+Element[1][2]: 2
+Element[1][3]: -11
+Element[2][0]: -2
+Element[2][1]: 1
+Element[2][2]: 2
+Element[2][3]: -3
+
+Values of Unknowns are:
+Value[0] = 2.000
+Value[1] = 3.000
+Value[2] = -1.000
+
+--------------------------------
+Process exited after 38.78 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 16-->
+            <h2 id="prog16">16. WAP to solve system of linear equations using Gauss Jordan Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#define MAX 10
+
+// Function to perform Gauss–Jordan elimination
+void gaussJordan(float a[MAX][MAX+1], int n) {
+    int i, j, k;
+    float ratio;
+
+    for (i = 0; i &lt; n; i++) {
+        // Make the diagonal element 1
+        if (a[i][i] == 0.0) {
+            printf("Mathematical Error: Division by zero!\n");
+            return;
+        }
+
+        float diag = a[i][i];
+        for (j = 0; j &lt; n + 1; j++) {
+            a[i][j] = a[i][j] / diag;
+        }
+
+        // Make other rows’ elements in the same column 0
+        for (k = 0; k &lt; n; k++) {
+            if (k != i) {
+                ratio = a[k][i];
+                for (j = 0; j &lt; n + 1; j++) {
+                    a[k][j] = a[k][j] - ratio * a[i][j];
+                }
+            }
+        }
+    }
+}
+
+// Function to print the result (values of unknowns)
+void printResult(float a[MAX][MAX+1], int n) {
+    int i;
+    printf("\nValues of Unknowns are:\n");
+    for (i = 0; i&lt; n; i++) {
+        printf("Value of Variable %d = %.3f\n", i + 1, a[i][n]);
+    }
+}
+
+int main() {
+    int n, i, j;
+    float a[MAX][MAX+1];
+    printf("***WAP to solve system of linear equations using Gauss Jordan Method***\n");
+    printf("Enter number of unknowns: ");
+    scanf("%d", &n);
+
+    printf("Enter the augmented matrix (coefficients + constants):\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n + 1; j++) {
+            printf("Element[%d][%d]: ", i, j);
+            scanf("%f", &a[i][j]);
+        }
+    }
+
+    gaussJordan(a, n);
+    printResult(a, n);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to solve system of linear equations using Gauss Jordan Method***
+Enter number of unknowns: 3
+Enter the augmented matrix (coefficients + constants):
+Element[0][0]: 2
+Element[0][1]: 1
+Element[0][2]: -1
+Element[0][3]: 8
+Element[1][0]: -3
+Element[1][1]: -1
+Element[1][2]: 2
+Element[1][3]: -11
+Element[2][0]: -2
+Element[2][1]: 1
+Element[2][2]: 2
+Element[2][3]: -3
+
+Values of Unknowns are:
+Value of Variable 1 = 2.000
+Value of Variable 2 = 3.000
+Value of Variable 3 = -1.000
+
+--------------------------------
+Process exited after 27.62 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 17-->
+            <h2 id="prog17">17. WAP to solve system of linear equations using Gauss Siedel Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    int i, j, n;
+    float a[10][10], b[10], x[10], old_x[10], error, tol;
+    printf("***WAP to solve system of linear equation using Gauss Siedel Method***\n");
+    printf("Enter number of equations: ");
+    scanf("%d", &n);
+
+    printf("Enter the coefficients of the matrix (a[i][j]):\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n; j++) {
+            scanf("%f", &a[i][j]);
+        }
+    }
+    printf("Enter the constant terms (b[i]):\n");
+    for (i = 0; i &lt; n; i++) {
+        scanf("%f", &b[i]);
+    }
+	printf("Enter initial guesses (x[i]):\n");
+    for (i = 0; i &lt; n; i++) {
+        scanf("%f", &x[i]);
+    }
+	printf("Enter tolerance (like 0.0001): ");
+    scanf("%f", &tol);
+    int iteration = 0;
+
+    while (1) {
+        iteration++;
+        for (i = 0; i &lt; n; i++) {
+            old_x[i] = x[i]; 
+        }
+
+        for (i = 0; i &lt; n; i++) {
+            float sum = 0;
+            for (j = 0; j &lt; n; j++) {
+                if (j != i)
+                    sum += a[i][j] * x[j];
+            }
+            x[i] = (b[i] - sum) / a[i][i];
+        }
+        error = fabs(x[0] - old_x[0]);
+        for (i = 1; i &lt; n; i++) {
+            if (fabs(x[i] - old_x[i]) > error)
+                error = fabs(x[i] - old_x[i]);
+        }
+        if (error &lt; tol)
+            break;
+    }
+
+    printf("\nSolution after %d iterations:\n", iteration);
+    for (i = 0; i &lt; n; i++) {
+        printf("x[%d] = %.4f\n", i + 1, x[i]);
+    }
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to solve system of linear equation using Gauss Siedel Method***
+Enter number of equations: 3
+Enter the coefficients of the matrix (a[i][j]):
+4 -1 1
+2 5 2
+1 2 4
+Enter the constant terms (b[i]):
+8 3 11
+Enter initial guesses (x[i]):
+0 0 0
+Enter tolerance (like 0.0001): 0.0001
+
+Solution after 9 iterations:
+x[1] = 1.0000
+x[2] = -1.0000
+x[3] = 3.0000
+
+--------------------------------
+Process exited after 40 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 18-->
+            <h2 id="prog18">18. WAP to perform Newton Forward Interpolation.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+// Function to find factorial
+int fact(int n) {
+    int f = 1;
+    for (int i = 1; i &lt;= n; i++)
+        f *= i;
+    return f;
+}
+int main() {
+    int n, i, j;
+    float x[10], y[10][10], xp, h, p, sum;
+
+    printf("Enter number of data points: ");
+    scanf("%d", &n);
+
+    printf("Enter values of x:\n");
+    for (i = 0; i &lt; n; i++)
+        scanf("%f", &x[i]);
+
+    printf("Enter values of y:\n");
+    for (i = 0; i &lt; n; i++)
+        scanf("%f", &y[i][0]);
+
+    // Calculate forward difference table
+    for (j = 1; j &lt; n; j++) {
+        for (i = 0; i &lt; n - j; i++) {
+            y[i][j] = y[i + 1][j - 1] - y[i][j - 1];
+        }
+    }
+
+    printf("\nForward Difference Table:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("%0.2f", x[i]);
+        for (j = 0; j &lt; n - i; j++) {
+            printf("\t%0.2f", y[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nEnter the value of x for which you want y: ");
+    scanf("%f", &xp);
+
+    h = x[1] - x[0];
+    p = (xp - x[0]) / h;
+    sum = y[0][0];
+
+    for (i = 1; i &lt; n; i++) {
+        float p_term = 1;
+        for (j = 0; j &lt; i; j++)
+            p_term *= (p - j);
+
+        sum += (p_term * y[0][i]) / fact(i);
+    }
+
+    printf("\nValue of y at x = %0.2f is %0.4f\n", xp, sum);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        Enter number of data points: 4
+Enter values of x:
+45 50 55 60
+Enter values of y:
+0.7071 0.7660 0.8192 0.8660
+
+Forward Difference Table:
+45.00   0.71    0.06    -0.01   -0.00
+50.00   0.77    0.05    -0.01
+55.00   0.82    0.05
+60.00   0.87
+
+Enter the value of x for which you want y: 52
+
+Value of y at x = 52.00 is 0.7880
+
+--------------------------------
+Process exited after 56.3 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 19-->
+            <h2 id="prog19">19. WAP to perform Newton Backward Interpolation.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#define MAX 10
+// Function to calculate factorial
+int factorial(int n) {
+    int f = 1, i;
+    for (i = 1; i &lt;= n; i++)
+        f *= i;
+    return f;
+}
+int main() {
+    float x[MAX], y[MAX][MAX];
+    float sum, p, h, u, u1;
+    int i, j, n;
+    float value;
+    printf("Enter number of data points: ");
+    scanf("%d", &n);
+
+    // Input x values
+    printf("Enter values of x:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("x[%d]: ", i);
+        scanf("%f", &x[i]);
+    }
+
+    //Input corresponding y values
+    printf("Enter values of y:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("y[%d]: ", i);
+        scanf("%f", &y[i][0]);
+    }
+
+    // Input the value of x for which y is required
+    printf("Enter value of x for which you want y: ");
+    scanf("%f", &value);
+
+    // Calculate the backward difference table
+    for (j = 1; j &lt; n; j++) {
+        for (i = n - 1; i >= j; i--) {
+            y[i][j] = y[i][j - 1] - y[i - 1][j - 1];
+        }
+    }
+
+    // Display backward difference table
+    printf("\nBACKWARD DIFFERENCE TABLE:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("%0.2f", x[i]);
+        for (j = 0; j &lt;= i; j++) {
+            printf("\t%0.4f", y[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Apply Newton Backward formula
+    h = x[1] - x[0];
+    u = (value - x[n - 1]) / h;
+    sum = y[n - 1][0];
+    u1 = 1;
+
+    for (i = 1; i &lt; n; i++) {
+        u1 *= (u + (i - 1));
+        sum += (u1 * y[n - 1][i]) / factorial(i);
+    }
+
+    // Display result
+    printf("\nValue at x = %.2f is %.4f\n", value, sum);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+           <pre class="output">
+        Enter number of data points: 4
+Enter values of x:
+x[0]: 45
+x[1]: 50
+x[2]: 55
+x[3]: 60
+Enter values of y:
+y[0]: 0.7071
+y[1]: 0.7660
+y[2]: 0.8192
+y[3]: 0.8660
+Enter value of x for which you want y: 58
+
+BACKWARD DIFFERENCE TABLE:
+45.00   0.7071
+50.00   0.7660  0.0589
+55.00   0.8192  0.0532  -0.0057
+60.00   0.8660  0.0468  -0.0064 -0.0007
+
+Value at x = 58.00 is 0.8481
+
+--------------------------------
+Process exited after 48.1 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 20-->
+            <h2 id="prog20">20. WAP to perform Newton Divided Difference Interpolation.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#define MAX 10
+
+int main() {
+    float x[MAX], y[MAX][MAX];
+    float value, sum, term;
+    int n, i, j;
+    printf("***WAp to perform Newton Divided Difference Interpolation***\n");
+    //Input number of data points
+    printf("Enter number of data points: ");
+    scanf("%d", &n);
+
+    //Input x values
+    printf("Enter values of x:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("x[%d]: ", i);
+        scanf("%f", &x[i]);
+    }
+
+    //Input corresponding y values
+    printf("Enter corresponding values of y:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("y[%d]: ", i);
+        scanf("%f", &y[i][0]);
+    }
+
+    // Build the divided difference table
+    for (j = 1; j &lt; n; j++) {
+        for (i = 0; i &lt; n - j; i++) {
+            y[i][j] = (y[i + 1][j - 1] - y[i][j - 1]) / (x[i + j] - x[i]);
+        }
+    }
+
+    // Input the value of x for which y is required
+    printf("\nEnter the value of x for which you want y: ");
+    scanf("%f", &value);
+    // Display the divided difference table
+    printf("\nDIVIDED DIFFERENCE TABLE:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("%0.2f", x[i]);
+        for (j = 0; j &lt; n - i; j++) {
+            printf("\t%0.4f", y[i][j]);
+        }
+        printf("\n");
+    }
+    // Apply Newton’s divided difference formula
+    sum = y[0][0];
+    term = 1;
+
+    for (i = 1; i &lt; n; i++) {
+        term *= (value - x[i - 1]);
+        sum += term * y[0][i];
+    }
+
+    // Display the result
+    printf("\nValue at x = %.2f is %.4f\n", value, sum);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAp to perform Newton Divided Difference Interpolation***
+Enter number of data points: 4
+Enter values of x:
+x[0]: 5
+x[1]: 6
+x[2]: 9
+x[3]: 11
+Enter corresponding values of y:
+y[0]: 12
+y[1]: 13
+y[2]: 14
+y[3]: 16
+
+Enter the value of x for which you want y: 10
+
+DIVIDED DIFFERENCE TABLE:
+5.00    12.0000 1.0000  -0.1667 0.0500
+6.00    13.0000 0.3333  0.1333
+9.00    14.0000 1.0000
+11.00   16.0000
+
+Value at x = 10.00 is 14.6667
+
+--------------------------------
+Process exited after 28.8 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 21-->
+            <h2 id="prog21">21. WAP to perform Lagrange Interpolation.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+#define MAX 10
+int main() {
+    int n, i, j;
+    float x[MAX], y[MAX], value, result = 0, term;
+    printf("***WAP to perform Lagrange INterpolation***\n");
+    printf("Enter number of data points: ");
+    scanf("%d", &n);
+    printf("Enter values of x:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("x[%d]: ", i);
+        scanf("%f", &x[i]);
+    }
+    printf("Enter corresponding values of y:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("y[%d]: ", i);
+        scanf("%f", &y[i]);
+    }
+    printf("Enter the value of x for which you want y: ");
+    scanf("%f", &value);
+
+    //  Apply Lagrange interpolation formula
+    result = 0;
+    for (i = 0; i &lt; n; i++) {
+        term = y[i];
+        for (j = 0; j &lt; n; j++) {
+            if (j != i) {
+                term *= (value - x[j]) / (x[i] - x[j]);
+            }
+        }
+        result += term;
+    }
+    printf("\nValue at x = %.2f is %.4f\n", value, result);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to perform Lagrange INterpolation***
+Enter number of data points: 4
+Enter values of x:
+x[0]: 5
+x[1]: 6
+x[2]: 9
+x[3]: 11
+Enter corresponding values of y:
+y[0]: 12
+y[1]: 13
+y[2]: 14
+y[3]: 16
+Enter the value of x for which you want y: 10
+
+Value at x = 10.00 is 14.6667
+
+--------------------------------
+Process exited after 25.37 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 22-->
+            <h2 id="prog22">22. WAP to perform Trapzoidal Rule.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+// Define the integrand
+float f(float x) {
+    return 1.0f / (1.0f + x * x);    // f(x) = 1/(1+x^2)
+}
+
+int main() {
+    int n, i;
+    float a, b, h, sum = 0.0f, result;
+
+    printf("***WAP to perform Trapezoidal Rule***\n");
+    printf("Enter lower limit a: ");
+    scanf("%f", &a);
+    printf("Enter upper limit b: ");
+    scanf("%f", &b);
+    printf("Enter number of sub-intervals n: ");
+    scanf("%d", &n);
+
+    if (n &lt;= 0) {
+        printf("n must be a positive integer.\n");
+        return 1;
+    }
+    float x[n + 1], y[n + 1];
+
+    h = (b - a) / n;
+    //Input x and y
+    for (i = 0; i &lt;= n; i++) {
+        x[i] = a + i * h;
+        y[i] = f(x[i]);
+    }
+    // Apply Trapezoidal formula:
+    sum = y[0] + y[n];
+    for (i = 1; i &lt;= n - 1; i++) {
+        sum += 2.0f * y[i];
+    }
+    result = (h / 2.0f) * sum;
+    printf("\nValue of the integral = %.6f\n", result);
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        ***WAP to perform Trapezoidal Rule***
+Enter lower limit a: 0
+Enter upper limit b: 6
+Enter number of sub-intervals n: 6
+
+Value of the integral = 1.410799
+
+--------------------------------
+Process exited after 15.7 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 23-->
+            <h2 id="prog23">23. WAP to find the value of a definite integral using Simpson’s 1/3 Rule.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+float f(float x) {
+    return 1 / (1 + x * x);   // Example: f(x) = 1 / (1 + x²)
+}
+
+int main() {
+    int n, i;
+    float a, b, h, sum = 0.0, result;
+    printf("*** WAP to find the value of a definite integral using Simpson's 1/3 Rule ***\n");
+    printf("Enter lower limit a: ");
+    scanf("%f", &a);
+    printf("Enter upper limit b: ");
+    scanf("%f", &b);
+    printf("Enter number of sub-intervals n (even): ");
+    scanf("%d", &n);
+
+    if (n % 2 != 0) {
+        printf("Error: n must be even for Simpson's 1/3 Rule.\n");
+        return 1;
+    }
+
+    float x[n + 1], y[n + 1];
+    h = (b - a) / n;
+    // Input x and y
+    for (i = 0; i &lt;= n; i++) {
+        x[i] = a + i * h;
+        y[i] = f(x[i]);
+    }
+	//  Simpson’s 1/3 Rule
+    sum = y[0] + y[n];
+    for (i = 1; i &lt; n; i++) {
+        if (i % 2 == 0)
+            sum += 2 * y[i];
+        else
+            sum += 4 * y[i];
+    }
+    result = (h / 3) * sum;
+	printf("\nValue of the integral = %.5f\n", result);
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** WAP to find the value of a definite integral using Simpson's 1/3 Rule ***
+Enter lower limit a: 0
+Enter upper limit b: 1
+Enter number of sub-intervals n (even): 4
+
+Value of the integral = 0.78539
+
+--------------------------------
+Process exited after 9.341 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 24-->
+            <h2 id="prog24">24. WAP to find the value of a definite integral using Simpson’s 3/8 Rule.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+float f(float x) {
+    return 1 / (1 + x * x);   // Example: f(x) = 1 / (1 + x²)
+}
+
+int main() {
+    int n, i;
+    float a, b, h, sum = 0.0, result;
+    printf("*** WAP to find the value of a definite integral using Simpson's 3/8 Rule ***\n");
+    printf("Enter lower limit a: ");
+    scanf("%f", &a);
+    printf("Enter upper limit b: ");
+    scanf("%f", &b);
+    printf("Enter number of sub-intervals n (even): ");
+    scanf("%d", &n);
+
+    if (n % 3 != 0) {
+        printf("Error: n must be a multiple of 3 for Simpson's 3/8 Rule.\n");
+        return 1;
+    }
+
+    float x[n + 1], y[n + 1];
+    h = (b - a) / n;
+    // Input x and y
+    for (i = 0; i &lt;= n; i++) {
+        x[i] = a + i * h;
+        y[i] = f(x[i]);
+    }
+	//  Simpson’s 3/8 Rule
+    sum = y[0] + y[n];
+    for (i = 1; i &lt; n; i++) {
+        if (i % 3 == 0)
+            sum += 2 * y[i];
+        else
+            sum += 3 * y[i];
+    }
+    result = (3*h/8) * sum;
+	printf("\nValue of the integral = %.5f\n", result);
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** WAP to find the value of a definite integral using Simpson's 3/8 Rule ***
+Enter lower limit a: 0
+Enter upper limit b: 1
+Enter number of sub-intervals n (even): 6
+
+Value of the integral = 0.78540
+
+--------------------------------
+Process exited after 15.67 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 25-->
+            <h2 id="prog25">25. WAP to solve dy/dx = f(x,y) using Euler’s Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+// Function f(x, y)
+float f(float x, float y) {
+    return x + (y * y);   // Example: dy/dx = x + y²
+}
+int main() {
+    int n, i;
+    float x[20], y[20], h;
+    printf("*** WAP to solve dy/dx = f(x, y) using Euler's Method ***\n");
+	printf("Enter initial value of x0: ");
+    scanf("%f", &x[0]);
+    printf("Enter initial value of y0: ");
+    scanf("%f", &y[0]);
+    printf("Enter size of each step h: ");
+    scanf("%f", &h);
+    printf("Enter number of iterations n: ");
+    scanf("%d", &n);
+
+    // Euler’s Method
+    for (i = 0; i &lt; n; i++) {
+        y[i + 1] = y[i] + h * f(x[i], y[i]);
+        x[i + 1] = x[i] + h;
+
+        printf("After iteration %d: x = %.4f, y = %.4f\n", i + 1, x[i + 1], y[i + 1]);
+    }
+
+    printf("\nApproximate value of y at x = %.4f is %.4f\n", x[n], y[n]);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** WAP to solve dy/dx = f(x, y) using Euler's Method ***
+Enter initial value of x0: 0
+Enter initial value of y0: 0
+Enter size of each step h: 0.1
+Enter number of iterations n: 5
+After iteration 1: x = 0.1000, y = 0.0000
+After iteration 2: x = 0.2000, y = 0.0100
+After iteration 3: x = 0.3000, y = 0.0300
+After iteration 4: x = 0.4000, y = 0.0601
+After iteration 5: x = 0.5000, y = 0.1005
+
+Approximate value of y at x = 0.5000 is 0.1005
+
+--------------------------------
+Process exited after 13.91 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 26-->
+            <h2 id="prog26">26. WAP to solve dy/dx = f(x,y) using  Modified Euler’s Method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h>&gt;
+// Function f(x, y)
+float f(float x, float y) {
+    return x+(y*y);   // Example: dy/dx = x+(y*y)
+}
+int main() {
+    int n, i;
+    float x[20], y[20], h, y_pred;
+    printf("*** WAP to solve dy/dx = f(x, y) using Modified Euler's Method ***\n");
+    printf("Enter initial value of x0: ");
+    scanf("%f", &x[0]);
+    printf("Enter initial value of y0: ");
+    scanf("%f", &y[0]);
+    printf("Enter step size h: ");
+    scanf("%f", &h);
+    printf("Enter number of iterations n: ");
+    scanf("%d", &n);
+
+    // Modified Euler's Method
+    for (i = 0; i &lt; n; i++) {
+        // Predictor step
+        y_pred = y[i] + h * f(x[i], y[i]);
+
+        // Corrector step
+        y[i + 1] = y[i] + (h / 2) * (f(x[i], y[i]) + f(x[i] + h, y_pred));
+        
+        x[i + 1] = x[i] + h;
+        printf("After iteration %d: x = %.4f, y = %.4f\n", i + 1, x[i + 1], y[i + 1]);
+    }
+
+    printf("\nApproximate value of y at x = %.4f is %.4f\n", x[n], y[n]);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** WAP to solve dy/dx = f(x, y) using Modified Euler's Method ***
+Enter initial value of x0: 0
+Enter initial value of y0: 1
+Enter step size h: 0.1
+Enter number of iterations n: 5
+After iteration 1: x = 0.1000, y = 1.1155
+After iteration 2: x = 0.2000, y = 1.2708
+After iteration 3: x = 0.3000, y = 1.4820
+After iteration 4: x = 0.4000, y = 1.7768
+After iteration 5: x = 0.5000, y = 2.2070
+
+Approximate value of y at x = 0.5000 is 2.2070
+
+--------------------------------
+Process exited after 14.97 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 27-->
+            <h2 id="prog27">27. WAP to implement Runge- Kutta 2nd Order method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+float f(float x, float y) {
+    return x + y*y;   //function dy/dx = f(x, y)
+}
+int main() {
+    int n, i;
+    float x[20], y[20], h, k1, k2;
+    printf("*** Runge-Kutta 2nd Order Method ***\n");
+    printf("Enter initial value x0: ");
+    scanf("%f", &x[0]);
+    printf("Enter initial value y0: ");
+    scanf("%f", &y[0]);
+    printf("Enter step size h: ");
+    scanf("%f", &h);
+    printf("Enter number of iterations n: ");
+    scanf("%d", &n);
+    for (i = 0; i &lt; n; i++) {
+        k1 = h * f(x[i], y[i]);
+        k2 = h * f(x[i] + h, y[i] + k1);
+
+        y[i + 1] = y[i] + 0.5 * (k1 + k2);  
+        x[i + 1] = x[i] + h;
+
+        printf("After iteration %d: x = %.4f, y = %.4f\n", i + 1, x[i + 1], y[i + 1]);
+    }
+    printf("\nApproximate value of y at x = %.4f is %.4f\n", x[n], y[n]);
+	return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** Runge-Kutta 2nd Order Method ***
+Enter initial value x0: 0
+Enter initial value y0: 0
+Enter step size h: 0.1
+Enter number of iterations n: 5
+After iteration 1: x = 0.1000, y = 0.0050
+After iteration 2: x = 0.2000, y = 0.0200
+After iteration 3: x = 0.3000, y = 0.0451
+After iteration 4: x = 0.4000, y = 0.0805
+After iteration 5: x = 0.5000, y = 0.1266
+
+Approximate value of y at x = 0.5000 is 0.1266
+
+--------------------------------
+Process exited after 10.76 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 28-->
+            <h2 id="prog28">28. WAP to implement Runge- Kutta 4th Order method.</h2>
+            <h3>Source code:</h3>
+            <pre>
+        #include &lt;stdio.h&gt;
+float f(float x, float y) {
+    return x + y*y;       //function dy/dx = f(x, y)
+}
+
+int main() {
+    int n, i;
+    float x[20], y[20], h, k1, k2, k3, k4;
+    printf("*** Runge-Kutta 4th Order (RK4) Method ***\n");
+	printf("Enter initial value x0: ");
+    scanf("%f", &x[0]);
+    printf("Enter initial value y0: ");
+    scanf("%f", &y[0]);
+    printf("Enter step size h: ");
+    scanf("%f", &h);
+    printf("Enter number of iterations n: ");
+    scanf("%d", &n);
+    
+	for (i = 0; i &lt; n; i++) {
+        k1 = h * f(x[i], y[i]);
+        k2 = h * f(x[i] + h/2, y[i] + k1/2);
+        k3 = h * f(x[i] + h/2, y[i] + k2/2);
+        k4 = h * f(x[i] + h, y[i] + k3);
+
+        y[i + 1] = y[i] + (k1 + 2*k2 + 2*k3 + k4)/6.0;
+        x[i + 1] = x[i] + h;
+	    printf("After iteration %d: x = %.4f, y = %.4f\n", i + 1, x[i + 1], y[i + 1]);
+    }
+
+    printf("\nApproximate value of y at x = %.4f is %.4f\n", x[n], y[n]);
+
+    return 0;
+}
+
+     </pre>
+            <h3>output</h3>
+            <pre class="output">
+        *** Runge-Kutta 2nd Order Method ***
+Enter initial value x0: 0
+Enter initial value y0: 0
+Enter step size h: 0.1
+Enter number of iterations n: 5
+After iteration 1: x = 0.1000, y = 0.0050
+After iteration 2: x = 0.2000, y = 0.0200
+After iteration 3: x = 0.3000, y = 0.0451
+After iteration 4: x = 0.4000, y = 0.0805
+After iteration 5: x = 0.5000, y = 0.1266
+
+Approximate value of y at x = 0.5000 is 0.1266
+
+--------------------------------
+Process exited after 10.98 seconds with return value 0
+Press any key to continue . . .
+     </pre>
+
+            <!-- Program 29 -->
+     <h2 id="prog29">29. WAP to perform Inverse Interpolation.</h2>
+     <h3>Source code:</h3>
+     <pre>
+        #include &lt;stdio.h&gt;
+
+int main() {
+    int n, i, j;
+    double x[10], y[10], diff[10][10], ystar, xstar, term;
+    printf("***WAP to perform Inverse interpolation***\n");
+    printf("Enter number of data points: ");
+    scanf("%d", &n);
+    printf("Enter x and y values:\n");
+    for (i = 0; i &lt; n; i++)
+        scanf("%lf %lf", &x[i], &y[i]);
+    printf("Enter value of y for which x is required: ");
+    scanf("%lf", &ystar); 
+	//divided difference table
+    for (i = 0; i &lt; n; i++)
+        diff[i][0] = x[i];
+
+    for (j = 1; j &lt; n; j++)
+        for (i = 0; i &lt; n - j; i++)
+            diff[i][j] = (diff[i + 1][j - 1] - diff[i][j - 1]) / (y[i + j] - y[i]);
+
+    // Evaluate Newton polynomial
+    xstar = diff[0][0];
+    for (i = 1; i &lt; n; i++) {
+        term = diff[0][i];
+        for (j = 0; j &lt; i; j++)
+            term *= (ystar - y[j]);
+        xstar += term;
+    }
+
+    printf("\nEstimated x for y = %.3lf is %.6lf\n", ystar, xstar);
+    return 0;
+}
+
+     </pre>
+     <h3>output</h3>
+     <pre class="output">
+        ***WAP to perform Inverse interpolation***
+Enter number of data points: 4
+Enter x and y values:
+0 1
+1 2
+2 3
+3 5
+Enter value of y for which x is required: 2.5
+
+Estimated x for y = 2.500 is 1.515625
+
+--------------------------------
+Process exited after 17.3 seconds with return value 0
+Press any key to continue . . .
+     </pre> 
+        </main>
+    </div>
+</body>
+
+</html>
